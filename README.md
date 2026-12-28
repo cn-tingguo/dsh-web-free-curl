@@ -33,7 +33,19 @@ Free `ctx.web` search and fetch providers backed by local `curl`: Bing RSS searc
 
 `proxyUrl` may be empty to force direct connections. Set `useProxy: false` to disable proxy routing without removing the URL.
 
+## Install from GitHub
+
+Compiled `lib/` is committed, so installing from the repository needs no build step:
+
+```bash
+# In a DSH profile directory (or via the Plugins UI with the repo URL)
+dsh plugin --profile desktop add github:cn-tingguo/dsh-web-free-curl
+```
+
+Or in the DSH desktop app: **Plugins** → **Add plugin** → paste `https://github.com/cn-tingguo/dsh-web-free-curl`.
+
 ## Development
+
 
 ```bash
 pnpm install
