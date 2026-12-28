@@ -44,7 +44,20 @@ dsh plugin --profile desktop add github:cn-tingguo/dsh-web-free-curl
 
 Or in the DSH desktop app: **Plugins** → **Add plugin** → paste `https://github.com/cn-tingguo/dsh-web-free-curl`.
 
+## Releases and versioning
+
+Releases are tagged on GitHub with a changelog entry ([CHANGELOG.md](./CHANGELOG.md)).
+Versions follow SemVer: breaking changes bump MAJOR, features MINOR, fixes PATCH.
+
+DSH git-installed bundles update to a commit pinned spec; the GitHub Release and tag mark
+which commit is the published version, so install or update with:
+
+```bash
+dsh plugin --profile desktop add github:cn-tingguo/dsh-web-free-curl#v0.2.0
+```
+
 ## Development
+
 
 
 ```bash
