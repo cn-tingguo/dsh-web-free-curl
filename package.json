@@ -1,6 +1,6 @@
 {
   "name": "dsh-web-free-curl",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Free web_search / web_fetch provider backed by curl against Bing, no paid search API",
   "type": "module",
   "license": "MIT",
@@ -38,10 +38,12 @@
   "peerDependencies": {
     "@deepseek-ai/cordis": "~4.3.0",
     "@deepseek-ai/dsh-web": "0.4.0-rc.1",
-    "@deepseek-ai/schemastery": "~3.21.0"
+    "@deepseek-ai/schemastery": "~3.21.0",
+    "@deepseek-ai/dsh-error": "0.4.0-rc.1"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "4.3.0",
+    "@deepseek-ai/dsh-error": "0.4.0-rc.1",
     "@deepseek-ai/dsh-web": "0.4.0-rc.1",
     "@deepseek-ai/schemastery": "3.21.0",
     "@types/node": "^22.20.0",
