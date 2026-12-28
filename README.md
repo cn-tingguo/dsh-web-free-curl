@@ -56,6 +56,14 @@ which commit is the published version, so install or update with:
 dsh plugin --profile desktop add github:cn-tingguo/dsh-web-free-curl#v0.2.0
 ```
 
+### Cutting a new release
+
+1. Update `version` in `package.json` and add a `CHANGELOG.md` section.
+2. Run `pnpm verify` (typecheck + tests + build) and commit **including `lib/`**.
+3. Tag and push: `git tag -a vX.Y.Z -m "vX.Y.Z: ..." && git push origin main vX.Y.Z`.
+4. Create the GitHub Release: `gh release create vX.Y.Z --title vX.Y.Z --notes-file -`.
+5. Optionally install or update with `github:cn-tingguo/dsh-web-free-curl#vX.Y.Z`.
+
 ## Development
 
 
