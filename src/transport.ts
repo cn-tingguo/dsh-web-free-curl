@@ -262,13 +262,15 @@ export function isChineseDomain(hostname: string): boolean {
   if (host.endsWith('.cn') || host.endsWith('.中国')) return true
   if (host === '中国' || host === 'xn--fiqs8s') return true
   const brands = [
-    'baidu.', 'qq.', 'weibo.', 'taobao.', 'tmall.', 'jd.', 'bilibili.', 'zhihu.',
-    'douban.', 'csdn.', 'cnblogs.', 'gitee.', '163.', 'sina.', 'sohu.', 'aliyun.',
-    'tencent.', 'weixin.', 'toutiao.', 'douyin.', 'xiaohongshu.', 'meituan.', 'dianping.',
-    'pinduoduo.', 'bytedance.', 'cn.', 'deepseek.com',
+    'baidu.com', 'qq.com', 'weibo.com', 'taobao.com', 'tmall.com', 'jd.com',
+    'bilibili.com', 'zhihu.com', 'douban.com', 'csdn.net', 'cnblogs.com', 'gitee.com',
+    '163.com', '126.com', 'sina.com', 'sohu.com', 'aliyun.com', 'tencent.com',
+    'toutiao.com', 'douyin.com', 'xiaohongshu.com', 'meituan.com', 'dianping.com',
+    'pinduoduo.com', 'bytedance.com', 'deepseek.com', 'youku.com', 'iqiyi.com',
+    'kuaishou.com', 'alipay.com', 'dingtalk.com', 'jianshu.com', 'oschina.net',
+    'segmentfault.com', 'runoob.com', 'sina.com.cn',
   ]
-  if (host === 'deepseek.com' || host.endsWith('.deepseek.com')) return true
-  return brands.some((prefix) => host.startsWith(prefix))
+  return brands.some((brand) => host === brand || host.endsWith('.' + brand))
 }
 
 /** Whether a request should use the configured local proxy. */

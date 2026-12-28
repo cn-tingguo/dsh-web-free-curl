@@ -170,6 +170,26 @@ describe('bing-curl search provider', () => {
 })
 
 describe('proxy routing', () => {
+
+  it('classifies foreign, domestic, and private hosts for proxy routing', async () => {
+    const { shouldUseProxy } = await import('../src/transport.ts')
+    const options = { timeoutMs: 4000, maxResponseBytes: 100_000, maxRedirects: 3, maxBodyChars: 10_000, proxyUrl: 'http://127.0.0.1:6152' }
+    expect(shouldUseProxy('https://github.com/deepseek-ai', options)).toBe(true)
+    expect(shouldUseProxy('https://example.com/', options)).toBe(true)
+    expect(shouldUseProxy('https://www.baidu.com', options)).toBe(false)
+    expect(shouldUseProxy('https://www.deepseek.com/harness/', options)).toBe(false)
+    expect(shouldUseProxy('https://www.zhihu.com/question/1', options)).toBe(false)
+    expect(shouldUseProxy('https://python.org/docs', options)).toBe(true)
+    expect(shouldUseProxy('http://127.0.0.1:8080/x', options)).toBe(false)
+    expect(shouldUseProxy('http://192.168.1.2/x', options)).toBe(false)
+    expect(shouldUseProxy('http://localhost:3000', options)).toBe(false)
+  })
+
+  it('honours proxyUrl empty and useProxy false', async () => {
+    const { shouldUseProxy } = await import('../src/transport.ts')
+    expect(shouldUseProxy('https://github.com/', { timeoutMs: 4000, maxResponseBytes: 100_000, maxRedirects: 3, maxBodyChars: 10_000 })).toBe(false)
+    expect(shouldUseProxy('https://github.com/', { timeoutMs: 4000, maxResponseBytes: 100_000, maxRedirects: 3, maxBodyChars: 10_000, proxyUrl: 'http://127.0.0.1:6152', useProxy: false })).toBe(false)
+  })
   it('keeps localhost direct even when a proxy is configured', async () => {
     const base = await withServer((req, res) => { res.writeHead(200); res.end('direct ok') })
     const registry = setup({ proxyUrl: 'http://127.0.0.1:1' })
