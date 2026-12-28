@@ -38,7 +38,6 @@
   "peerDependencies": {
     "@deepseek-ai/cordis": "~4.3.0",
     "@deepseek-ai/dsh-web": "0.4.0-rc.1",
-    "@deepseek-ai/schemastery": "~3.21.0",
     "@deepseek-ai/dsh-error": "0.4.0-rc.1"
   },
   "devDependencies": {
@@ -49,5 +48,8 @@
     "@types/node": "^22.20.0",
     "typescript": "^6.0.0",
     "vitest": "^4.1.8"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.21.0"
   }
 }
