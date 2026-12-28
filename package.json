@@ -7,7 +7,7 @@
   "main": "./lib/index.js",
   "exports": {
     ".": {
-      "types": "./lib/types/index.d.ts",
+      "types": "./lib/index.d.ts",
       "default": "./lib/index.js"
     },
     "./cordis.patch.yml": "./cordis.patch.yml",
@@ -15,7 +15,7 @@
   },
   "files": [
     "lib/*.js",
-    "lib/types/**/*.d.ts",
+    "lib/*.d.ts",
     "cordis.patch.yml",
     "README.md",
     "LICENSE"
@@ -24,7 +24,8 @@
     "build": "rm -rf lib tsconfig.build.tsbuildinfo && tsc -b tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "verify": "pnpm typecheck && pnpm test && pnpm build"
+    "verify": "pnpm typecheck && pnpm test && pnpm build",
+    "prepare": "tsc -b tsconfig.build.json"
   },
   "dsh": {
     "bundle": {
