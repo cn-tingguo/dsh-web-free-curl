@@ -1,0 +1,7 @@
+# Mounts free curl-backed search and fetch providers into ctx.web.
+- insert:
+    - id: web-free-curl
+      name: 'dsh-web-free-curl'
+      config:
+        searchProviderId: bing-curl
+        fetchProviderId: curl-http
